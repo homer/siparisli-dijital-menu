@@ -50,13 +50,15 @@
    
    Değiştirilecek yerler:
    - og:url
-   - og:image
+   - og:image (1200 x 630)
    - twitter:url
    - twitter:image
    - canonical link
    
    💡 Bu ayar WhatsApp'ta ve sosyal medyada paylaşıldığında
       sitenizin güzel görünmesini sağlar.
+
+   Ayrıca https://realfavicongenerator.net/ adresinden favicon oluşturabilirsiniz.
 
 
 🔄 MENÜ GÜNCELLEMESİ

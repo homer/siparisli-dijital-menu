@@ -136,7 +136,7 @@ const CONFIG = {
 <title>Restoran Adı - Menü | Online Sipariş</title>
 <meta name="description" content="...">
 
-<!-- Open Graph (Facebook, WhatsApp) -->
+<!-- Open Graph (Facebook, WhatsApp) (og-image boyutu: 1200 x 630) -->
 <meta property="og:title" content="...">
 <meta property="og:image" content="og-image.jpg">
 
