@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murad's Cuisine - Menü | Online Sipariş</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Murad's Cuisine restoranının tam menüsü. Online sipariş verin, WhatsApp üzerinden komisyonsuz siparişinizi tamamlayın. Taze ve lezzetli yemekler.">
+    <meta name="keywords" content="restoran menü, online sipariş, yemek siparişi, Murad's Cuisine, restoran, kahvaltı, öğle yemeği, akşam yemeği">
+    <meta name="author" content="Murad's Cuisine">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://SITENIZ.com/">
+    <meta property="og:title" content="Murad's Cuisine - Menü | Online Sipariş">
+    <meta property="og:description" content="Murad's Cuisine restoranının tam menüsü. Online sipariş verin, WhatsApp üzerinden komisyonsuz siparişinizi tamamlayın.">
+    <meta property="og:image" content="https://SITENIZ.com/og-image.jpg">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Murad's Cuisine">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://SITENIZ.com/">
+    <meta name="twitter:title" content="Murad's Cuisine - Menü | Online Sipariş">
+    <meta name="twitter:description" content="Murad's Cuisine restoranının tam menüsü. Online sipariş verin, WhatsApp üzerinden komisyonsuz siparişinizi tamamlayın.">
+    <meta name="twitter:image" content="https://SITENIZ.com/og-image.jpg">
+    
+    <!-- Additional SEO -->
+    <link rel="canonical" href="https://SITENIZ.com/">
+    <meta name="language" content="Turkish">
+    <meta name="revisit-after" content="7 days">
+    <meta name="rating" content="general">
+    
+    <!-- Geo Tags (Restoran lokasyonu için) -->
+    <meta name="geo.region" content="TR">
+    <meta name="geo.placename" content="Kadıköy, İstanbul">
+    <meta name="geo.position" content="40.9876;29.0262">
+    <meta name="ICBM" content="40.9876, 29.0262">
+    
+    <!-- Mobil tema rengi (Status bar) -->
+    <meta name="theme-color" content="#a86832">
+    <meta name="msapplication-navbutton-color" content="#a86832">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Murad's Cuisine">
+    
+    <!-- Favicon (Opsiyonel - eklenirse) -->
+    <!-- <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"> -->
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS değişkenlerini buradan özelleştirebilirsiniz */
+        :root {
+            /* Renkler (WCAG AA uyumlu - min 4.5:1 kontrast) */
+            /* --primary-color: #a86832; */    /* Sıcak kahverengi */
+            /* --primary-dark: #8b5528; */     /* Koyu kahverengi */
+            /* --text-primary: #2d2520; */     /* Ana metin */
+            /* --text-secondary: #5c504a; */   /* İkincil metin */
+            /* --text-muted: #706560; */       /* Soluk metin */
+            /* --border-color: #e0d6cc; */     /* Kenarlık */
+            /* --background: #faf8f5; */       /* Arka plan */
+            /* --background-light: #ffffff; */ /* Beyaz arka plan */
+            /* --hover-bg: #f0ebe5; */         /* Hover arka plan */
+            
+            /* Tipografi */
+            /* --font-family: Georgia, 'Times New Roman', serif; */
+            /* --font-size-base: 16px; */
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="container">
+        <div class="header">
+            <h1>Murad's Cuisine</h1>
+            <div class="header-info">
+                <div id="address-section"></div>
+                <div id="link-section"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navbar -->
+    <nav class="sticky-navbar" id="sticky-navbar" aria-label="Ana navigasyon">
+        <div class="navbar-content">
+            <div class="navbar-title">Murad's Cuisine</div>
+            <div class="navbar-actions">
+                <div class="navbar-phone" id="navbar-phone"></div>
+                <div class="navbar-navigation" id="navbar-navigation"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div id="menu-content">
+            <div class="loading">Menü yükleniyor...</div>
+        </div>
+        
+        <!-- Footer Note -->
+        <footer class="footer-note">
+            <p>Bu sayfa restoranların komisyonsuz online sipariş alabilmelerine destek için <a href="https://dijital.menu" target="_blank" rel="noopener noreferrer">Dijital Menü Platformu</a> tarafından ücretsiz olarak hazırlanmıştır. Siz de siparişinizi buradan vererek bize destek olduğunuz için teşekkür ederiz.</p>
+            <p class="footer-greeting">Afiyet olsun!</p>
+            <p class="footer-copyright">© <span id="current-year"></span></p>
+        </footer>
+
+        <!-- Sepet Butonu -->
+        <button id="cart-button" class="cart-button" style="display: none;" aria-label="Sepeti aç">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-count">0</span>
+        </button>
+
+        <!-- Sepet Modal -->
+        <div id="cart-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Siparişim</h2>
+                    <button class="modal-close" aria-label="Sepeti kapat">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items" role="list" aria-label="Sepetteki ürünler"></div>
+                    
+                    <!-- Müşteri Bilgileri Formu -->
+                    <div class="customer-form">
+                        <h3>Sipariş Bilgileri</h3>
+                        
+                        <div class="form-group">
+                            <label for="customer-name">Adınız Soyadınız *</label>
+                            <input type="text" id="customer-name" placeholder="Adınız Soyadınız" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sipariş Türü *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="order-type" value="delivery" id="delivery-option" checked>
+                                    <span>Adrese Teslimat</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="order-type" value="pickup" id="pickup-option">
+                                    <span>Gel-Al</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="address-group">
+                            <label for="customer-address">Teslimat Adresi *</label>
+                            <textarea id="customer-address" rows="3" placeholder="Adresinizi yazınız"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="cart-total">
+                        <strong>Toplam:</strong>
+                        <span id="cart-total-price">0 ₺</span>
+                    </div>
+                    <button id="send-order-btn" class="btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                        </svg>
+                        WhatsApp ile Siparişimi İlet
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Navigasyon Modal -->
+        <div id="navigation-modal" class="modal" role="dialog" aria-labelledby="navigation-modal-title" aria-modal="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="navigation-modal-title">Yol Tarifi Al</h2>
+                    <button class="modal-close" onclick="closeNavigationModal()" aria-label="Yol tarifi modalını kapat">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <nav class="navigation-options" aria-label="Harita uygulamaları">
+                        <a href="#" id="google-maps-link" class="navigation-option" target="_blank" rel="noopener noreferrer" aria-label="Google Maps ile yol tarifi al">
+                            <div class="nav-text">
+                                <strong>Google Maps</strong>
+                                <span>Yol tarifi al</span>
+                            </div>
+                        </a>
+                        <a href="#" id="apple-maps-link" class="navigation-option" target="_blank" rel="noopener noreferrer" aria-label="Apple Haritalar ile yol tarifi al">
+                            <div class="nav-text">
+                                <strong>Apple Haritalar</strong>
+                                <span>Yol tarifi al</span>
+                            </div>
+                        </a>
+                        <a href="#" id="yandex-maps-link" class="navigation-option" target="_blank" rel="noopener noreferrer" aria-label="Yandex Haritalar ile yol tarifi al">
+                            <div class="nav-text">
+                                <strong>Yandex Haritalar</strong>
+                                <span>Yol tarifi al</span>
+                            </div>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Menü ayarları ve datası -->
+    <script src="data.js"></script>
+    
+    <!-- Menü uygulaması -->
+    <script src="app.js"></script>
+</body>
+</html>

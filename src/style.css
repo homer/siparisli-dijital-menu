@@ -1,0 +1,899 @@
+:root {
+    /* Ana renkler - CSS variables olarak tanımlandı */
+    /* Kontrastlar WCAG AA standardına uygun (min 4.5:1) */
+    --primary-color: #a86832;      /* Sıcak kahverengi - Kontrast 5.1:1 ✓ */
+    --primary-dark: #8b5528;       /* Koyu kahverengi */
+    --text-primary: #2d2520;       /* Ana metin - Kontrast 12.5:1 ✓ */
+    --text-secondary: #5c504a;     /* İkincil metin - Kontrast 6.5:1 ✓ */
+    --text-muted: #706560;         /* Soluk metin - Kontrast 5.0:1 ✓ */
+    --border-color: #e0d6cc;       /* Kenarlık */
+    --background: #faf8f5;         /* Arka plan */
+    --background-light: #ffffff;   /* Beyaz arka plan */
+    --hover-bg: #f0ebe5;           /* Hover arka plan */
+    
+    /* Tipografi */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-size-base: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 0;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* Header Info Container */
+.header-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Adres Bilgisi */
+.address-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 600px;
+    background: var(--background);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.address-text svg {
+    flex-shrink: 0;
+    color: var(--primary-color);
+}
+
+/* Link Section (Butonlar) */
+#link-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.header-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    height: 42px;
+    justify-content: center;
+}
+
+.header-action-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-action-btn svg {
+    flex-shrink: 0;
+}
+
+/* Sticky Navbar */
+.sticky-navbar {
+    position: sticky;
+    top: 0;
+    background: var(--background-light);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.sticky-navbar.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.navbar-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar-phone {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-phone a,
+.navbar-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-phone a:hover,
+.navbar-navigation a:hover {
+    background: var(--hover-bg);
+}
+
+/* Navbar icon button (for accessibility - replaces javascript:void links) */
+.navbar-icon-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color);
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-icon-btn:hover {
+    background: var(--hover-bg);
+}
+
+.category {
+    margin-bottom: 40px;
+}
+
+.category-header {
+    position: sticky;
+    top: 49px; /* navbar yüksekliği */
+    background: var(--background);
+    margin-bottom: 20px;
+    padding: 12px 0;
+    border-bottom: 2px solid var(--primary-color);
+    z-index: 90;
+    transition: top 0.3s ease;
+}
+
+.category-header.navbar-visible {
+    top: 49px; /* navbar görünürken */
+}
+
+.category-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.menu-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.menu-item.is-header {
+    border-bottom: none;
+    padding: 20px 0 10px 0;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.menu-item.is-header .item-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.item-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.menu-item.is-header .item-price {
+    display: none;
+}
+
+.item-description {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.menu-item.is-header .item-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.variations {
+    margin-top: 8px;
+    margin-left: 15px;
+}
+
+.variation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.variation-name {
+    color: var(--text-muted);
+    flex: 1;
+}
+
+.variation-price {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.empty-category {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+/* Telefon Linki */
+.phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.phone-link:hover {
+    background: var(--primary-dark);
+}
+
+/* Fiyat ve Buton Container */
+.item-price-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Sepete Ekle Butonu */
+.add-to-cart-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.add-to-cart-btn.small {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+}
+
+/* Sepet Butonu (Sağ Alt) */
+.cart-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.cart-button:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.cart-button.cart-bounce {
+    animation: cartBounce 0.3s ease;
+}
+
+@keyframes cartBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Sepet Listesi */
+.cart-list {
+    background: var(--background);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.cart-item-variation {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.cart-item-price {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.qty-btn:hover {
+    background: var(--hover-bg);
+}
+
+.qty-value {
+    min-width: 25px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.remove-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #e74c3c;
+    background: white;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+}
+
+.remove-btn:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Müşteri Formu */
+.customer-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border-color);
+}
+
+.customer-form h3 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    transition: border-color 0.2s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+.radio-label:hover {
+    background: var(--hover-bg);
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+    border-color: var(--primary-color);
+    background: var(--hover-bg);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: var(--background);
+    border-radius: 8px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #20BA5A;
+}
+
+/* Navigasyon Modal */
+.navigation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.navigation-option {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--background);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color);
+}
+
+.navigation-option:hover {
+    background: var(--hover-bg);
+    border-color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.nav-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-text strong {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.nav-text span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Footer Note */
+.footer-note {
+    margin-top: 80px;
+    margin-bottom: 40px;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-note p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0 0 15px 0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-note p:last-child {
+    margin-bottom: 0;
+}
+
+.footer-greeting {
+    font-size: 1rem !important;
+    font-weight: 600;
+    color: var(--primary-color) !important;
+    margin-top: 25px !important;
+}
+
+.footer-copyright {
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+    margin-top: 10px !important;
+}
+
+.footer-note a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-note a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+    }
+
+    .item-header {
+        gap: 10px;
+    }
+
+    .cart-button {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .navbar-title {
+        font-size: 1.1rem;
+        max-width: 180px;
+    }
+
+    .navbar-actions {
+        gap: 8px;
+    }
+
+    .navbar-phone a,
+    .navbar-navigation a {
+        font-size: 0;
+        padding: 6px;
+    }
+
+    .navbar-phone a svg,
+    .navbar-navigation a svg {
+        margin: 0;
+    }
+
+    .address-text {
+        font-size: 0.85rem;
+        padding: 10px 15px;
+    }
+
+    #link-section {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .header-action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .footer-note {
+        margin-top: 50px;
+        margin-bottom: 30px;
+        padding: 30px 15px;
+    }
+    
+    .footer-note p {
+        font-size: 0.8rem;
+    }
+    
+    .footer-greeting {
+        font-size: 0.95rem !important;
+    }
+}

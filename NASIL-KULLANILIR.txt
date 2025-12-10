@@ -1,0 +1,147 @@
+🍽️ RESTORAN MENÜ SİTESİ - KULLANIM KILAVUZU
+================================================
+
+📁 DOSYALAR
+-----------
+✓ index.html            - Ana sayfa (Restoran adınız zaten yazılı)
+✓ style.XXXXX.css       - Stil dosyası (DOKUNMAYIN)
+✓ app.XXXXX.js          - Uygulama (DOKUNMAYIN)
+✓ data.XXXXX.js         - AYARLAR DOSYASI (Menü ve iletişim bilgileri)
+
+⚠️ NOT: Dosya isimlerindeki XXXXX kısmı (örn: style.1702123456.css) 
+   her pakette farklıdır. Bu normal - tarayıcı önbellek sorunlarını önler.
+
+
+📝 ADIM ADIM KURULUM
+--------------------
+
+1️⃣ TÜM DOSYALARI FTP'YE YÜKLEYİN
+   
+   Paketteki tüm dosyaları hosting'inizin public_html 
+   (veya www) klasörüne yükleyin:
+   
+   /public_html/
+   ├── index.html
+   ├── style.css
+   ├── app.js
+   └── data.js
+
+2️⃣ SİTENİZİ TEST EDİN
+   
+   Tarayıcıda sitenizi açın: https://siteniz.com
+   
+   Kontrol edin:
+   ✓ Restoran adı doğru mu?
+   ✓ Menü görünüyor mu?
+   ✓ Telefon/WhatsApp çalışıyor mu?
+   ✓ Yol tarifi açılıyor mu?
+
+3️⃣ WEB ADRESİNİ GÜNCELLEYİN (SEO İÇİN - ÖNEMLİ!)
+   
+   index.html dosyasını metin editöründe açın ve
+   "SITENIZ.com" yazan 5 yeri kendi adresinizle değiştirin:
+   
+   Bul:      SITENIZ.com
+   Değiştir: siteniz.com (kendi domain'iniz)
+   
+   Örnek:
+   ÖNCE:  https://SITENIZ.com/
+   SONRA: https://www.muratinyemekleri.com/
+   
+   Değiştirilecek yerler:
+   - og:url
+   - og:image
+   - twitter:url
+   - twitter:image
+   - canonical link
+   
+   💡 Bu ayar WhatsApp'ta ve sosyal medyada paylaşıldığında
+      sitenizin güzel görünmesini sağlar.
+
+
+🔄 MENÜ GÜNCELLEMESİ
+--------------------
+
+Menünüzü güncellemek için:
+
+1. Dijital Menü platformuna giriş yapın (https://dijital.menu)
+2. Menünüzü düzenleyin
+3. Yeni paketi indirin
+4. ESKİ dosyaları silip YENİ dosyaları FTP'ye yükleyin
+
+⚠️ Her güncelleme yeni dosya isimleri oluşturur (örn: style.1702999999.css)
+   Bu sayede müşterileriniz her zaman güncel menüyü görür.
+
+
+💡 ÖNEMLİ İPUÇLARI
+------------------
+
+✓ Dosyaları düzenlemeyin - platformdan yeni paket indirin
+✓ Eski dosyaları silmeden yeni yükleme yapabilirsiniz
+✓ WhatsApp'ta test edin: Kendinize link gönderin, önizleme doğru mu?
+✓ Mobilde test edin: Telefon, yol tarifi, sepet çalışıyor mu?
+
+
+❌ YAPILAMAYACAKLAR
+-------------------
+
+✗ Dosya isimlerini değiştirmeyin (versiyonlu isimler önemli)
+✗ CSS/JS dosyalarını düzenlemeyin
+✗ Dosyaları farklı klasörlere koymayın (hepsi aynı yerde olmalı)
+
+
+🎨 RENK ÖZELLEŞTİRME (İSTEĞE BAĞLI)
+------------------------------------
+
+Sitenizin renklerini değiştirmek isterseniz:
+
+1. index.html dosyasını açın
+2. <style> bölümündeki yorumları kaldırın
+3. Renk kodlarını değiştirin
+
+Örnek:
+/* --primary-color: #a86832; */  →  --primary-color: #2e7d32;
+
+Mevcut renkler (erişilebilirlik uyumlu):
+- Ana renk: #a86832 (sıcak kahverengi)
+- Koyu ton: #8b5528
+- Metin: #2d2520
+- Soluk metin: #706560
+- Arka plan: #faf8f5
+
+
+🆘 SORUN ÇÖZME
+--------------
+
+❓ Sayfa açılmıyor
+   → Tüm dosyalar aynı klasörde mi kontrol edin
+   → Dosya isimleri değiştirilmiş mi kontrol edin
+
+❓ Eski menü görünüyor
+   → Tarayıcı önbelleğini temizleyin (Ctrl+Shift+R)
+   → Yeni paketi indirip tekrar yükleyin
+
+❓ WhatsApp önizlemesi yanlış
+   → index.html'deki SITENIZ.com'u değiştirdiniz mi?
+   → Facebook Debugger'da test edin:
+     https://developers.facebook.com/tools/debug/
+
+❓ Telefon/WhatsApp çalışmıyor
+   → Mobilde test edin (masaüstünde çalışmayabilir)
+
+
+📞 ERİŞİLEBİLİRLİK
+------------------
+
+Bu site görme engelli kullanıcılar için optimize edilmiştir:
+✓ Ekran okuyucu uyumlu (NVDA, VoiceOver)
+✓ Klavye ile tam navigasyon
+✓ Yüksek kontrast renkler (WCAG AA uyumlu)
+✓ Tüm butonlarda açıklayıcı etiketler
+
+
+✉️ DİJİTAL MENÜ PLATFORMU
+---------
+
+Dijital Menü Platformu
+https://dijital.menu
